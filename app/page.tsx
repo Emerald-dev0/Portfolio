@@ -5,6 +5,7 @@ import About from "@/components/sections/About";
 import Projects from "@/components/sections/Projects";
 import GithubActivity from "@/components/sections/GithubActivity";
 import LogoMarquee from "@/components/sections/LogoMarquee";
+import DesignTeaser from "@/components/sections/DesignTeaser";
 import WhatIDo from "@/components/sections/WhatIDo";
 import Journey from "@/components/sections/Journey";
 // import Testimonials from "@/components/sections/Testimonials"; // ← uncomment when real quotes exist
@@ -52,6 +53,7 @@ export default async function Home() {
           <Projects showcase={showcase} githubUrl={githubUrl} login={snapshot.user.login} />
           <GithubActivity showcase={showcase} />
           <LogoMarquee />
+          <DesignTeaser />
           <WhatIDo />
           <Journey />
           <Connect />

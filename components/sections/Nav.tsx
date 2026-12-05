@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { nav } from "@/lib/content";
+import { designPieces } from "@/lib/design";
 
 /**
  * Navigation — no wordmark. Two intentional, distinct surfaces:
@@ -17,6 +18,12 @@ import { nav } from "@/lib/content";
  * surface you navigate without opening anything.
  */
 export default function Nav() {
+  // A nav item pointing at an empty page is worse than no item at all. The
+  // design room appears the moment the first piece does, so the wall is never
+  // linked to while it is still blank.
+  const links = nav.links.filter(
+    (l) => l.href !== "/design" || designPieces.length > 0,
+  );
   const [active, setActive] = useState("top");
   const [hovered, setHovered] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -29,7 +36,15 @@ export default function Nav() {
   });
 
   useEffect(() => {
-    const ids = ["top", ...nav.links.map((l) => l.href.slice(1))];
+    // A nav link is either a section on this page ("#work") or another page
+    // ("/design"). Only the first kind can be scrolled to and highlighted, so
+    // the observer watches those and ignores the rest.
+    const ids = [
+      "top",
+      ...nav.links
+        .filter((l) => l.href.startsWith("#"))
+        .map((l) => l.href.slice(1)),
+    ];
     const sections = ids
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el));
@@ -84,8 +99,8 @@ export default function Nav() {
           </a>
 
           <ul className="flex items-center">
-            {nav.links.map((link) => {
-              const id = link.href.slice(1);
+            {links.map((link) => {
+              const id = link.href.startsWith("#") ? link.href.slice(1) : link.href;
               const isLit = lit === id;
               return (
                 <li key={link.href} className="relative">
@@ -128,8 +143,8 @@ export default function Nav() {
         className="fixed inset-x-0 bottom-0 z-50 flex justify-center px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:hidden"
       >
         <ul className="flex items-end gap-0.5 rounded-[26px] border border-paper/15 bg-ink px-1.5 py-1.5 shadow-[0_10px_30px_-8px_rgba(34,32,26,0.45)]">
-          {nav.links.map((link) => {
-            const id = link.href.slice(1);
+          {links.map((link) => {
+            const id = link.href.startsWith("#") ? link.href.slice(1) : link.href;
             const isActive = active === id;
             return (
               <li key={link.href}>
@@ -207,6 +222,13 @@ function TabIcon({ id }: { id: string }) {
         <svg {...c}>
           <path d="M12 3 3 7.5 12 12l9-4.5L12 3Z" />
           <path d="M3 12l9 4.5L21 12M3 16.5 12 21l9-4.5" />
+        </svg>
+      );
+    case "design":
+      return (
+        <svg {...c}>
+          <path d="M4 16.5 9 6l4 7 2.5-4L20 16.5" />
+          <path d="M3.5 20h17" />
         </svg>
       );
     case "journey":

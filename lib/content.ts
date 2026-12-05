@@ -39,6 +39,7 @@ export const nav = {
   links: [
     { label: "about", href: "#about" },
     { label: "work", href: "#work" },
+    { label: "design", href: "/design" },
     { label: "stack", href: "#stack" },
     { label: "journey", href: "#journey" },
     { label: "contact", href: "#contact" },
