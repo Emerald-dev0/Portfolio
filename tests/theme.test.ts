@@ -66,6 +66,10 @@ const NOT_A_COLOR = new Set([
   "none", "wrap", "nowrap", "balance", "pretty", "clip", "collapse",
   "dashed", "dotted", "solid", "t", "b", "l", "r", "x", "y", "e",
   "hidden", "font", "ellipsis", "clamp", "opacity", "gradient",
+  // `text-crayon` / `bg-crayon` read a CSS variable set by a `.crayon-*` class
+  // on an ancestor, so there is no single theme token to look up. It is a
+  // helper, not a colour name, and lib/globals defines it as such.
+  "crayon", "crayon-on",
 ]);
 
 const used = usedColorUtilities(componentFiles);
@@ -91,6 +95,13 @@ describe("theme colour tokens", () => {
     // A missing token renders as no style at all: the card or label just has
     // no colour. Name the offenders so the failure is actionable.
     expect(missing.join("\n")).toBe("");
+  });
+
+  it("defines the crayon helper the comic panels write with", () => {
+    // ProjectPanel and About ask for `text-crayon`, which has to resolve to
+    // whatever `.crayon-*` put on the panel. Without this rule it is a no-op.
+    expect(css).toContain(".text-crayon {");
+    expect(css).toContain("var(--crayon");
   });
 
   it("still defines the four pastel card faces that went missing", () => {
