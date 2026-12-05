@@ -4,10 +4,11 @@ import "./globals.css";
 import { site } from "../lib/config";
 import { graph, personSchema, safeJsonLd, websiteSchema } from "../lib/seo";
 
-/* Runtime Google Fonts, Bricolage Grotesque (display), Inter (body),
-   JetBrains Mono (labels), Caveat (sticker handwriting). */
+/* Runtime Google Fonts, in the journal's own hand: Permanent Marker for
+   headings and labels, Caveat for the pen, Inter for the body, JetBrains Mono
+   for figures. The font tokens in globals.css name these exact families. */
 const FONT_URL =
-  "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap";
+  "https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Caveat:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap";
 
 export const metadata: Metadata = {
   // One origin for every canonical, OG and sitemap URL in the app.
@@ -99,7 +100,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           }}
         />
       </head>
-      <body className="bg-paper font-sans text-ink antialiased">
+      {/* `paper-grain` is the journal's grain, applied once here so it stays
+          fixed behind the whole scroll instead of repeating per section. */}
+      <body className="paper-grain bg-paper font-body text-ink antialiased">
         <a href="#main" className="skip-link">
           Skip to content
         </a>
