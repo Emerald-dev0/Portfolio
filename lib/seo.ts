@@ -48,7 +48,7 @@ export function personSchema() {
     description: `${site.role} at TestFlow, building backend systems and developer tools.`,
     email: `mailto:${site.email}`,
     // Every profile a search engine can use to connect this person to his work.
-    sameAs: [site.github, site.x],
+    sameAs: [site.github, site.x, site.instagram],
     knowsAbout: [
       "Backend development",
       "PostgreSQL",

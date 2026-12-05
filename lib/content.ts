@@ -633,7 +633,7 @@ export type Social = {
 export const socials: Social[] = [
   { label: "Email", handle: "oluwadare458@gmail.com", href: "mailto:oluwadare458@gmail.com", icon: "email" },
   { label: "GitHub", handle: "Emerald-dev0", href: "https://github.com/Emerald-dev0", icon: "github" },
-  { label: "Instagram", handle: "@emerald_dev1", href: "https://instagram.com/emerald_dev1", icon: "instagram" },
+  { label: "Instagram", handle: site.instagramHandle, href: site.instagram, icon: "instagram" },
   { label: "TikTok", handle: "@emerald_dev1", href: "https://tiktok.com/@emerald_dev1", icon: "tiktok" },
   { label: "X", handle: site.xHandle, href: site.x, icon: "x" },
 ];
