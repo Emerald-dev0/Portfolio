@@ -64,8 +64,13 @@ export default function Nav() {
           onMouseLeave={() => setHovered(null)}
           className={`t-base relative flex items-center gap-1 rounded-full p-1.5 transition-all ${
             scrolled
-              ? "border border-ink/15 bg-paper-raised/85 shadow-[0_8px_24px_-12px_rgba(34,32,26,0.55)] backdrop-blur-md"
-              : "border border-ink/10 bg-paper-raised/40 backdrop-blur-sm"
+              // Solid, not translucent. `backdrop-blur` on a bar that stays
+              // fixed while the page scrolls under it forces a fresh sample of
+              // everything behind it on every frame, which is one of the more
+              // expensive things a page can do. Opaque paper costs nothing and
+              // looks the same.
+              ? "border border-ink/15 bg-paper-raised shadow-[0_8px_24px_-12px_rgba(34,32,26,0.4)]"
+              : "border border-ink/10 bg-paper-raised"
           }`}
         >
           {/* monogram anchor dot */}
@@ -122,7 +127,7 @@ export default function Nav() {
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
         className="fixed inset-x-0 bottom-0 z-50 flex justify-center px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:hidden"
       >
-        <ul className="flex items-end gap-0.5 rounded-[26px] border border-paper/15 bg-ink/95 px-1.5 py-1.5 shadow-[0_10px_30px_-8px_rgba(34,32,26,0.6)] backdrop-blur">
+        <ul className="flex items-end gap-0.5 rounded-[26px] border border-paper/15 bg-ink px-1.5 py-1.5 shadow-[0_10px_30px_-8px_rgba(34,32,26,0.45)]">
           {nav.links.map((link) => {
             const id = link.href.slice(1);
             const isActive = active === id;

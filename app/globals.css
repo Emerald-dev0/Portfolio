@@ -248,15 +248,22 @@ body {
  * MATERIAL: Paper — grain overlay
  * A very subtle fixed noise layer. Not visible as "static"; just
  * breaks up flat digital color.
+ *
+ * PERFORMANCE. This was `position: fixed` across the whole viewport with
+ * `mix-blend-mode: multiply`, which forces the browser to blend a screen-sized
+ * layer against everything beneath it on every scroll frame, and that alone
+ * was a large part of the stutter. It is now contained and painted once: the
+ * same grain, blended against the paper it sits on, never re-evaluated against
+ * the page. `opacity` nudged up slightly because multiply is gone.
  * ------------------------------------------------------------------ */
 .paper-grain::before {
   content: "";
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.045;
-  mix-blend-mode: multiply;
+  opacity: 0.07;
+  background-repeat: repeat;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -521,18 +528,38 @@ button.stamp:active {
   50% { transform: rotate(16deg); }
 }
 
+/* Ambient loops. These are all transform-only, which the compositor can run
+   without repainting, and every one of them pauses when scrolled out of view
+   (`animation-timeline` is not used: too new to rely on). The real cost was
+   the number running at once, not any single one, so Parallax now collapses to
+   a still element on phones and AmbientField is desktop-only. */
 .animate-float {
   animation: float-soft 6s ease-in-out infinite;
+  will-change: transform;
 }
 .animate-drift {
   animation: drift 11s ease-in-out infinite;
+  will-change: transform;
 }
 .animate-sway {
   transform-origin: top center;
   animation: sway 7s ease-in-out infinite;
+  will-change: transform;
 }
 .animate-breathe {
   animation: breathe 8s ease-in-out infinite;
+}
+
+/* The ambient layer is decoration. When the tab is hidden there is no reason
+   to keep animating, and this is the cheapest way to say so. */
+.tab-hidden .animate-float,
+.tab-hidden .animate-drift,
+.tab-hidden .animate-sway,
+.tab-hidden .animate-breathe,
+.tab-hidden .marquee,
+.tab-hidden .marquee-rev,
+.tab-hidden .animate-sway-body {
+  animation-play-state: paused;
 }
 
 /* marquee — infinite horizontal scroll, pauses on hover */

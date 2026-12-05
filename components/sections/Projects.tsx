@@ -137,10 +137,12 @@ export default function Projects({
                 <motion.div
                   key={project.slug}
                   layout
-                  initial={{ opacity: 0, y: 22, filter: "blur(6px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  exit={{ opacity: 0, scale: 0.94, filter: "blur(4px)" }}
-                  transition={{ duration: 0.45, ease: EASE }}
+                  // Opacity and transform only. Filtering every card here meant
+                  // repainting the whole grid on each filter click.
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.35, ease: EASE }}
                   className={project.flagship ? "sm:col-span-2" : ""}
                 >
                   <ProjectPanel

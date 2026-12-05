@@ -11,8 +11,13 @@
  *
  * The whole panel is clickable via a stretched link on the title (so body text
  * stays selectable), with the "view code" link sitting above it in the stack.
+ *
+ * When a project has a real screenshot, it sits at the top of the panel instead
+ * of the drawn figure, because a picture of the actual product beats a drawing
+ * of one. If there is no screenshot the panel is exactly what it was.
  */
 
+import Image from "next/image";
 import { Sticker } from "@/components/materials/Sticker";
 import { Character } from "@/components/motion/Chibi";
 import InkBleed from "@/components/motion/InkBleed";
@@ -43,8 +48,33 @@ export default function ProjectPanel({
       <span className="panel__shade" aria-hidden />
       <span className="panel__spine" aria-hidden />
 
+      {/* the real product, when there is a picture of it */}
+      {project.shot && (
+        <div className="relative mt-3 overflow-hidden rounded-[7px_4px_8px_5px] border border-ink/20 shadow-[2px_2px_0_var(--color-paper-shadow)]">
+          <Image
+            src={project.shot}
+            alt={`${project.name}, actual interface`}
+            width={1200}
+            height={750}
+            sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw"
+            priority={priority}
+            // object-top: a tall screenshot should show the top of the app,
+            // which is the part that says what it is, not the middle.
+            className="aspect-[16/10] w-full object-cover object-top"
+          />
+          {/* A quiet hint that the picture is not the limit. The whole panel
+              is already the link, so this is decoration, not a second target. */}
+          <span
+            aria-hidden
+            className="pointer-events-none absolute bottom-1.5 right-1.5 rounded-full border border-ink/20 bg-paper/90 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-ink-faint"
+          >
+            screenshot
+          </span>
+        </div>
+      )}
+
       {/* an ink figure stands on the top edge of the panel */}
-      {project.character && (
+      {project.character && !project.shot && (
         <span
           aria-hidden
           className="pointer-events-none absolute -top-[26px] right-4 z-10 origin-bottom -rotate-3 transition-transform duration-300 group-hover:-translate-y-1 group-hover:rotate-0"

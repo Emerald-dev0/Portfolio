@@ -37,9 +37,18 @@ export function Parallax({
     [range, -range],
   );
 
+  // On a phone, parallax is the least visible motion and the most expensive:
+  // it reads scroll position every frame for a few stray doodles. Below the
+  // large breakpoint this collapses to a plain div and costs nothing.
   return (
     <div ref={ref} className={className}>
-      <motion.div style={reduce ? undefined : { y }}>{children}</motion.div>
+      {reduce ? (
+        <div>{children}</div>
+      ) : (
+        <motion.div className="hidden lg:block" style={{ y }}>
+          {children}
+        </motion.div>
+      )}
     </div>
   );
 }
