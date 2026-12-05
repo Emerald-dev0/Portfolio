@@ -52,22 +52,6 @@ export default function Hero({ live }: { live?: HeroLive }) {
       />
 
       <div className="relative z-10 mx-auto w-full max-w-4xl">
-        {/* animated eyebrow */}
-        <Reveal dir="up" delay={0.05}>
-          <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.28em] text-ink-faint">
-            <span
-              className="inline-block h-1.5 w-1.5 rounded-full bg-accent"
-              aria-hidden
-            />
-            <RotatingText
-              phrases={hero.kickerRotation}
-              typeSpeed={45}
-              deleteSpeed={22}
-              hold={2000}
-            />
-          </p>
-        </Reveal>
-
         {/* dual-identity intro */}
         <h1 className="mt-5 font-marker text-[clamp(2.5rem,8vw,5.5rem)] leading-[0.98] text-ink">
           <motion.span
@@ -143,19 +127,12 @@ export default function Hero({ live }: { live?: HeroLive }) {
           </div>
         </Reveal>
 
-        {/* stats: the fixed facts, plus one the API just told us */}
-        <Reveal dir="up" delay={0.92}>
-          <dl className="mt-10 flex flex-wrap items-end gap-x-9 gap-y-4 border-t border-rule/70 pt-5">
-            {hero.stats.map((s) => (
-              <div key={s.label} className="flex items-baseline gap-2">
-                <dt className="font-marker text-2xl text-ink">{s.value}</dt>
-                <dd className="max-w-[9rem] font-mono text-[10px] uppercase leading-tight tracking-[0.12em] text-ink-faint">
-                  {s.label}
-                </dd>
-              </div>
-            ))}
-
-            {live && (
+        {/* One figure, and it is the one GitHub just told us. There used to be
+            three typed-in numbers here; they were rounded up and nobody checks a
+            number they cannot verify, so the live one does the job alone. */}
+        {live && (
+          <Reveal dir="up" delay={0.55}>
+            <dl className="mt-10 flex flex-wrap items-end gap-x-9 gap-y-4 border-t border-rule/70 pt-5">
               <div className="flex items-baseline gap-2">
                 <dt className="flex items-center gap-2 font-marker text-2xl text-ink">
                   {live.publicRepos}
@@ -166,9 +143,9 @@ export default function Hero({ live }: { live?: HeroLive }) {
                   {live.lastPushLabel ? ` · last push ${live.lastPushLabel}` : ""}
                 </dd>
               </div>
-            )}
-          </dl>
-        </Reveal>
+            </dl>
+          </Reveal>
+        )}
       </div>
 
       {/* one ink figure, low and out of the way */}
