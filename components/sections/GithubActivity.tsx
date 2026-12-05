@@ -3,25 +3,22 @@
 /**
  * GitHub activity — the proof section.
  *
- * Three things, all read from the API rather than claimed: a year of
- * contributions drawn as ink squares, the totals behind it, and the language
- * split across every public repository. This section exists so the page can
- * make its argument with numbers instead of adjectives.
+ * Three things, all read from the API rather than claimed: the totals, the
+ * language split across every public repository, and the pinned work. No
+ * contribution heatmap, on purpose. This section exists so the page can make
+ * its argument with numbers instead of adjectives.
  *
  * It also owns `#stack`, which the nav points at.
  */
 
 import SectionHeader from "@/components/ui/SectionHeader";
-import { Tape } from "@/components/materials/Tape";
 import Doodle from "@/components/materials/Doodle";
-import ContributionGraph from "@/components/ui/ContributionGraph";
 import { Reveal } from "@/components/motion/Reveal";
 import { githubSection, stack } from "@/lib/content";
 import type { Showcase } from "@/lib/projects";
 
 export default function GithubActivity({ showcase }: { showcase: Showcase }) {
   const { totals } = showcase;
-  const contributions = showcase.contributions;
 
   const cards = [
     { value: totals.publicRepos, label: "public repositories" },
@@ -45,40 +42,9 @@ export default function GithubActivity({ showcase }: { showcase: Showcase }) {
           scribble="zigzag"
         />
 
-        {/* ---------------- the graph ---------------- */}
-        {contributions ? (
-          <Reveal dir="up" delay={0.08}>
-            <div className="crayon-green ink-edge paper-stack relative mt-9 bg-paper-raised p-5 sm:p-6 md:rotate-[-0.3deg]">
-              <Tape
-                className="absolute -top-3 left-10 z-10"
-                rotate={-5}
-                tone="yellow"
-                width={84}
-              />
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                <p className="font-marker text-lg leading-none text-ink">
-                  {githubSection.contributionsLabel}
-                </p>
-                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint">
-                  {contributions.from} to {contributions.to}
-                </span>
-              </div>
-              <ContributionGraph
-                contributions={contributions}
-                login={totals.login}
-                generatedLabel={totals.generatedLabel}
-              />
-            </div>
-          </Reveal>
-        ) : (
-          <Reveal dir="up" delay={0.08}>
-            <p className="mt-9 rounded-[10px_7px_11px_8px] border border-dashed border-ink/25 bg-paper-raised/60 p-4 font-mono text-[11px] text-ink-muted">
-              The contribution graph needs a GitHub token to sync. Set
-              GITHUB_TOKEN and run `npm run sync:github`.
-            </p>
-          </Reveal>
-        )}
-
+        {/* There is deliberately no contribution heatmap here. A wall of green
+            squares says how often I commit, not what I build, and the totals
+            below already say the honest version of it in words. */}
         {/* ---------------- the totals ---------------- */}
         <Reveal dir="up" delay={0.12}>
           <dl className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
