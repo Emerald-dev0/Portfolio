@@ -132,6 +132,7 @@ export function projectFromRepo(repo: PinnedRepo): Project {
     flagship: overlay.flagship,
     metric: overlay.metric,
     credit: overlay.credit,
+    shot: overlay.shot,
     source: "pinned",
     owner: repo.owner,
     live: {

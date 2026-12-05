@@ -58,21 +58,17 @@ export const hero = {
   // The rotating verb-phrase that rewrites itself under the name.
   buildingPrefix: "Building",
   buildingRotation: [
-    "AI developer infrastructure.",
-    "production web applications.",
-    "tools developers actually enjoy using.",
-    "developer experiences.",
-    "products from raw ideas.",
-    "the future of AI engineering.",
+    "Calder.",
+    "Lumo.",
+    "Kivo.",
+    "developer tools.",
   ],
-  /** Cycles in the margin. Facts, not bits. */
+  /** Cycles in the margin. Two lines, not four: it is a flourish, not a bio. */
   personaRotation: [
     "Most of my commits land after midnight.",
-    "Currently building Contextly and Blueprint.",
     "Backend, despite my best efforts.",
-    "Still learning. Still shipping.",
   ],
-  tagline: "Full-stack by trade. Backend by circumstance.",
+  tagline: "I design with code.",
   cta: "Get in touch",
   ctaWork: "See the work",
   scrollNote: "scroll to explore",
@@ -87,13 +83,12 @@ export const hero = {
 export const about = {
   tag: "ABOUT",
   noteId: "NOTE #001",
-  heading: "Started with curiosity and a lot of broken builds.",
+  heading: "Curiosity, and a lot of broken builds.",
   body: [
-    "Started teaching myself programming in 2024 while studying Computer Science. The degree gives me the theory; the late nights taught me why the build broke, then why the fix broke too.",
-    "I gravitate toward frontend work, but most projects pull me into backend architecture and infrastructure too, and I've learned to enjoy that part.",
-    "Recently, that curiosity has shifted toward AI developer infrastructure: building tools that help engineers and AI systems work together more effectively.",
+    "I taught myself to program in 2024. The degree gave me the theory; the late nights taught me why the build broke, then why the fix broke too.",
+    "I work full-stack but keep drifting back to the backend: APIs, data, the parts that have to hold when a product gets busy.",
   ],
-  building: "Studying Computer Science at Obafemi Awolowo University, based in Osun State, Nigeria.",
+  building: "Software engineer at TestFlow, in Ile-Ife, Nigeria.",
   pullQuote: "Code is how I find out if the idea actually works.",
 };
 
@@ -153,6 +148,12 @@ export type ProjectOverlay = {
   flagship?: boolean;
   /** Pin it on GitHub, but keep it off the site. */
   hidden?: boolean;
+  /**
+   * A real screenshot of the product, e.g. "/projects/ui/calder.webp".
+   * When present the panel shows the actual interface instead of the drawn
+   * figure. Only real screenshots go here: no mockups, no generated art.
+   */
+  shot?: string;
 };
 
 /** A finished project, assembled from overlay + live GitHub + defaults. */
@@ -176,6 +177,8 @@ export type Project = {
   flagship?: boolean;
   metric?: string;
   credit?: { linkText: string; href: string };
+  /** A real screenshot of the product, when one exists. */
+  shot?: string;
   /** Where this row came from — pins are the live half of the page. */
   source: "pinned" | "curated";
   owner?: string;
@@ -285,7 +288,7 @@ export const curatedProjects: Project[] = [
     name: "Blueprint",
     oneLiner: "An AI engineering command center.",
     blurb:
-      "An operating system for AI-assisted software engineering: Tree-sitter semantic analysis of a whole repository, architecture decision records linked to the code they explain, and AI orchestration across editors, in one local-first workspace.",
+      "Tree-sitter analysis of a whole repository, architecture decisions kept next to the code they explain, and AI orchestration across editors.",
     role: "Solo: product and architecture.",
     tech: ["TypeScript", "Tauri", "Rust", "SQLite"],
     href: "https://github.com/Emerald-dev0/Blueprint",
@@ -304,7 +307,7 @@ export const curatedProjects: Project[] = [
     name: "ORVN Labs",
     oneLiner: "First-contact intelligence for real estate brokerages.",
     blurb:
-      "Brokerage infrastructure that answers, qualifies, routes, books, and logs inbound leads before response-delay kills the deal. The PAS engine handles first contact in seconds.",
+      "Brokerage infrastructure that answers, qualifies and books inbound leads before response delay kills the deal.",
     role: "Lead frontend developer.",
     tech: ["Next.js", "TypeScript", "Node.js"],
     href: "https://orvnlabs.com",
@@ -322,7 +325,7 @@ export const curatedProjects: Project[] = [
     name: "LifeLink",
     oneLiner: "An emergency health identity platform.",
     blurb:
-      "When you can't speak for yourself, your Digital Twin does. A responder scans a grant code and gets only the health data you authorized: instantly, time-limited, and logged. Consent stays with the patient.",
+      "A responder scans a code and gets only the health data you authorised, instantly and time-limited.",
     role: "Built for a hackathon.",
     tech: ["Next.js", "TypeScript", "Tailwind"],
     href: "https://lifelink-rho.vercel.app/",
@@ -339,7 +342,7 @@ export const curatedProjects: Project[] = [
     name: "TestFlow",
     oneLiner: "Timed exam practice for Nigerian students.",
     blurb:
-      "Computer-based test practice with real exam timing, instant marking and corrections. I own the exam engine: how questions are delivered, scored, and turned into study progress.",
+      "Real exam timing, instant marking and corrections. I own the exam engine.",
     role: "Software engineer, backend.",
     tech: ["Next.js", "Node.js", "PostgreSQL"],
     href: "https://testflow.com.ng",
@@ -356,7 +359,7 @@ export const curatedProjects: Project[] = [
     name: "Lumo",
     oneLiner: "Learn to code with an AI tutor that remembers you.",
     blurb:
-      "Browser lessons with a tutor that hints before it answers and picks the next session up where you got stuck. I work on the backend.",
+      "An AI tutor that hints before it answers and remembers where you got stuck. I work on the backend.",
     role: "Backend engineer.",
     tech: ["Next.js", "TypeScript", "PostgreSQL"],
     href: "https://uselumo.dev",
@@ -373,7 +376,7 @@ export const curatedProjects: Project[] = [
     name: "Kivo",
     oneLiner: "Logos and app icons you can still edit.",
     blurb:
-      "Draw a shape or describe one, adjust it a layer at a time, then export SVG, PNG or a full icon set. I work on the backend.",
+      "Draw a shape or describe one, then export SVG, PNG or a full icon set. I work on the backend.",
     role: "Backend engineer.",
     tech: ["TypeScript", "Next.js", "SVG"],
     href: "https://usekivo.cc",
@@ -390,7 +393,7 @@ export const curatedProjects: Project[] = [
     name: "Rasterly",
     oneLiner: "Turns code into pictures.",
     blurb:
-      "An open-source converter that renders HTML, CSS, React and Next.js components to PNG, JPEG or WebP through a real Chromium. MIT licensed.",
+      "Renders HTML, React and Next.js to PNG, JPEG or WebP through a real Chromium. MIT licensed.",
     role: "Solo: library and rendering pipeline.",
     tech: ["TypeScript", "Chromium"],
     href: "https://github.com/Emerald-dev0/rasterly",
@@ -408,7 +411,7 @@ export const curatedProjects: Project[] = [
     name: "Mukhtar Salvage",
     oneLiner: "A YouTube packaging studio on the TKO Framework.",
     blurb:
-      "Psychological thumbnail and title packaging that turns the videos creators already make into consistent wins. I built the platform: results showcase, system breakdown, and the application funnel.",
+      "Thumbnail and title packaging for creators. I built the platform.",
     role: "Built the website / platform.",
     tech: ["Next.js", "Tailwind", "Framer Motion"],
     href: "https://www.mukhtarsalvage.com/",
@@ -442,8 +445,7 @@ export const showcase = {
   /** Shown when a pinned repository has no commits in it. */
   emptyNote: "Name reserved. Nothing shipped here yet.",
   closing: "BROWSE EVERYTHING ON GITHUB",
-  archiveNote:
-    "Client work, experiments, hackathons and products. Not everything makes the shortlist, but everything on this list taught me something.",
+  archiveNote: "Client work, experiments and products.",
   allLabel: "all",
   filterHint: "filter by tech",
   archiveHeading: (more: number) => `${more} more public repositories.`,
@@ -491,7 +493,7 @@ export const whatIDo = {
     { title: "Mobile Apps", line: "Flutter, when it needs to live on a phone." },
     {
       title: "Backend & APIs",
-      line: "The part I keep saying I won't touch, and always end up owning.",
+      line: "The part I always end up owning.",
     },
     { title: "AI Infrastructure", line: "Context layers and tooling agents rely on." },
   ],
@@ -535,13 +537,12 @@ const chapters: Chapter[] = [
   {
     era: "2024",
     title: "The beginning.",
-    body: "Started learning programming and teaching myself software development. Spent this phase building fundamentals, experimenting, breaking things, debugging endlessly, and learning how software actually works through hands-on projects.",
+    body: "Taught myself to program. Broke things, fixed them, learned why.",
     listLabel: "Milestones",
     items: [
-      "Learned JavaScript and modern web development",
-      "Built first React and Node.js applications",
-      "Started contributing consistently on GitHub",
-      "Fell for solving problems by building them",
+      "JavaScript, then React",
+      "First Node.js applications",
+      "Committing consistently",
     ],
     annotation: "every mistake became another lesson",
     doodle: "rocket",
@@ -551,13 +552,12 @@ const chapters: Chapter[] = [
   {
     era: "2025",
     title: "From learning to serious building.",
-    body: "Moved beyond tutorials and started building more complex full-stack applications, improving my workflow and my understanding of what goes into a complete product.",
+    body: "Off the tutorials and into whole products.",
     listLabel: "Focused on",
     items: [
-      "React and Next.js",
-      "Node.js backend development",
+      "Next.js and Node.js",
       "Databases, APIs, deployment",
-      "Software architecture",
+      "Architecture",
     ],
     doodle: "star",
     crayon: "blue",
@@ -566,8 +566,8 @@ const chapters: Chapter[] = [
   {
     era: "Early 2026",
     title: "Started shipping production software.",
-    body: "Moved from experimental projects into real products used by actual people. This phase taught me what building beyond code involves: users, reliability, deployment, maintenance, and requirements that change.",
-    listLabel: "Production systems shipped",
+    body: "Real products, real users, and everything that comes with them.",
+    listLabel: "Shipped",
     items: ["ORVN Labs", "TestFlow", "Mukhtar Salvage"],
     annotation: "1,600+ commits since December",
     commits: "1,600+ commits",
@@ -578,7 +578,7 @@ const chapters: Chapter[] = [
   {
     era: "2026 – present",
     title: "Building AI developer infrastructure.",
-    body: "The focus shifted from only building applications to building tools that improve how developers build software. Contextly gives AI agents persistent memory of a codebase; Blueprint unifies project intelligence, architectural memory, and AI orchestration. The goal is no longer just building software, but building the tools that shape how software gets built.",
+    body: "Now I build the tools developers use to build. Contextly gives agents memory of a codebase; Blueprint is architecture plus AI orchestration.",
     annotation: "the questions got bigger",
     doodle: "brain",
     crayon: "purple",

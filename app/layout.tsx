@@ -80,6 +80,16 @@ export const metadata: Metadata = {
   },
 };
 
+/**
+ * Pause every ambient loop while the tab is hidden.
+ *
+ * The page runs a handful of infinite CSS animations. Browsers throttle
+ * `requestAnimationFrame` in a background tab but not CSS animations, so these
+ * kept ticking and competing with whatever else the machine was doing. One
+ * class on <html> is enough to pause them all (see .tab-hidden in globals.css).
+ */
+const idleScript = `(function(){var d=document.documentElement;document.addEventListener("visibilitychange",function(){d.classList.toggle("tab-hidden",document.hidden);});})();`;
+
 /* Set the theme before first paint so dark mode never flashes. */
 const themeScript = `(function(){try{var t=localStorage.getItem("emerald-theme");if(t){document.documentElement.dataset.theme=t;}}catch(e){}})();`;
 
@@ -93,6 +103,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {/* Album art for the now playing band, hinted late so it never delays fonts. */}
         <link rel="dns-prefetch" href="https://i.scdn.co" />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: idleScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

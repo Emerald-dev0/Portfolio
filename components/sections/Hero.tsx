@@ -53,7 +53,7 @@ export default function Hero({ live }: { live?: HeroLive }) {
 
       <div className="relative z-10 mx-auto w-full max-w-4xl">
         {/* animated eyebrow */}
-        <Reveal dir="up" blur delay={0.05}>
+        <Reveal dir="up" delay={0.05}>
           <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.28em] text-ink-faint">
             <span
               className="inline-block h-1.5 w-1.5 rounded-full bg-accent"

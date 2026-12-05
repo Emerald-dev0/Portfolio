@@ -4,9 +4,16 @@ import { motion, type Variants } from "framer-motion";
 import type { ReactNode } from "react";
 
 /**
- * Reveal — the workhorse entrance primitive. Ink-bleed rise with optional
- * directional slide, used for nearly every block so the page unfolds instead
- * of dumping. Pair with <Stagger> to cascade children.
+ * Reveal — the workhorse entrance primitive. A short rise and fade, used for
+ * nearly every block so the page unfolds instead of dumping. Pair with
+ * <Stagger> to cascade children.
+ *
+ * PERFORMANCE. This used to animate `filter: blur(6px)` to `blur(0px)` on
+ * every block. A blur cannot be composited, so each frame re-rasterised the
+ * element and everything behind it, and with 33 Reveals on one page that is
+ * what made scrolling stutter. Entrances now animate only opacity and
+ * transform, which the compositor handles without repainting. There is no
+ * `blur` prop any more, so nobody re-adds the cost out of habit.
  */
 
 const EASE = [0.16, 1, 0.3, 1] as const; // expressive ease-out
@@ -25,8 +32,7 @@ export function Reveal({
   children,
   dir = "up",
   delay = 0,
-  duration = 0.7,
-  blur = true,
+  duration = 0.5,
   once = false,
   className = "",
 }: {
@@ -34,20 +40,17 @@ export function Reveal({
   dir?: Dir;
   delay?: number;
   duration?: number;
-  blur?: boolean;
   once?: boolean;
   className?: string;
 }) {
   return (
     <motion.div
       className={className}
-      initial={{
-        opacity: 0,
-        ...offset[dir],
-        filter: blur ? "blur(6px)" : "blur(0px)",
-      }}
-      whileInView={{ opacity: 1, x: 0, y: 0, filter: "blur(0px)" }}
-      viewport={{ once, margin: "-12% 0px" }}
+      initial={{ opacity: 0, ...offset[dir] }}
+      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      viewport={{ once, margin: "-8% 0px" }}
+      // `will-change` is deliberately not set here: 33 promoted layers costs
+      // more memory than it saves. The compositor picks these up on its own.
       transition={{ duration, ease: EASE, delay }}
     >
       {children}
@@ -62,12 +65,11 @@ const containerVariants: Variants = {
 };
 
 const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 20, filter: "blur(5px)" },
+  hidden: { opacity: 0, y: 18 },
   show: {
     opacity: 1,
     y: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.6, ease: EASE },
+    transition: { duration: 0.45, ease: EASE },
   },
 };
 
