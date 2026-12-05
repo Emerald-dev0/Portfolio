@@ -1,3 +1,5 @@
+import { site } from "./config";
+
 /**
  * ============================================================================
  * CONTENT — single source of truth for all copy.
@@ -633,7 +635,7 @@ export const socials: Social[] = [
   { label: "GitHub", handle: "Emerald-dev0", href: "https://github.com/Emerald-dev0", icon: "github" },
   { label: "Instagram", handle: "@emerald_dev1", href: "https://instagram.com/emerald_dev1", icon: "instagram" },
   { label: "TikTok", handle: "@emerald_dev1", href: "https://tiktok.com/@emerald_dev1", icon: "tiktok" },
-  { label: "X", handle: "@dev_boy09", href: "https://x.com/dev_boy09", icon: "x" },
+  { label: "X", handle: site.xHandle, href: site.x, icon: "x" },
 ];
 
 /* Logo marquee. If a matching /logos/<file> exists it's used; otherwise the

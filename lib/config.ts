@@ -36,6 +36,9 @@ export const site = {
   email: "oluwadare458@gmail.com",
   github: "https://github.com/Emerald-dev0",
   githubHandle: "@Emerald-dev0",
+  /** The one place this handle is written down. Change it here, not in a component. */
+  x: "https://x.com/Dev_EmeraldX",
+  xHandle: "@Dev_EmeraldX",
   availability: "Open for freelance work",
 } as const;
 
@@ -68,8 +71,8 @@ export const socials: Social[] = [
   {
     id: "x",
     label: "X",
-    handle: "@Dev_emeraldX",
-    href: "https://x.com/Dev_emeraldX",
+    handle: site.xHandle,
+    href: site.x,
   },
   {
     id: "instagram",
