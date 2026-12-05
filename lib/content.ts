@@ -17,11 +17,10 @@
  * ------------------------------------------------------------------------ */
 export const hero = {
   greeting: "Hey, I'm Daniel.",
-  headline: "I build software.",
+  headline: "I design with code.",
   intro: [
-    "I'm a software engineer at TestFlow, where I work on the backend behind computer-based testing: how questions are delivered, scored and turned into something students can actually learn from.",
-    "Most of what I build is on the server side, APIs, background jobs and the data behind a product. I also ship the interfaces, because a backend nobody can use is only half a product.",
-    "Calder, Intake and ORREI are what I'm building now. This is where they live.",
+    "I'm a software engineer at TestFlow. I build the backend, and I build the interface in the same sitting, so the thing people touch and the thing that runs underneath are designed together.",
+    "Every poster and illustration on this page is drawn in code, not in Figma. That is how I work: the design is the software.",
   ],
   ctaWork: "Explore my work",
   ctaContact: "Let's work together",
@@ -30,8 +29,9 @@ export const hero = {
   dragHint: "Drag me",
   scrollNote: "Scroll to explore",
   posters: [
-    { name: "TestFlow", note: "Live", crayon: "leaf" as const, index: "03" },
+    { name: "Lumo", note: "Live", crayon: "lagoon" as const, index: "05" },
     { name: "Calder", note: "In development", crayon: "grape" as const, index: "01" },
+    { name: "Kivo", note: "Live", crayon: "tang" as const, index: "06" },
   ],
 };
 
@@ -136,80 +136,112 @@ export type Project = {
   color: "leaf" | "tang" | "grape" | "lagoon";
   status: string;
   note: string;
+  /**
+   * A real screenshot of the product, from /public/projects/ui. Shown instead
+   * of the drawn plate so a visitor sees the interface before clicking. When
+   * there is none, the drawn plate is used rather than a stock image or a
+   * generated illustration.
+   */
+  shot?: string;
   /** Honest footnote: pending work, scope limits, or current state. */
   footnote?: string;
 };
 
 export const workHeading = {
   label: "Selected work",
-  heading: "A few things I've been working on.",
-  intro:
-    "Each of these started with a problem I kept running into. What follows is what the thing is, the decision that shaped it, and where it stands today.",
-  closing: "Real projects, with the engineering decisions written down.",
-  count: "4 featured",
-  archiveCount: "8 other projects and experiments",
+  heading: "Six things worth clicking.",
+  intro: "Products I build and the parts I own.",
+  closing: "Real interfaces, not mockups.",
+  count: "6 featured",
+  archiveCount: "9 other projects and experiments",
 };
 
 export const featuredProjects: Project[] = [
   {
     name: "Calder",
-    tagline: "Developer-first communication infrastructure.",
+    tagline: "Transactional email without the infrastructure.",
     description:
-      "Every application needs to communicate with its users. I kept running into the same problem whenever I worked on a new product: setting up transactional email meant rebuilding much of the same infrastructure. That's what led me to start Calder. It's a transactional email API with its own queue, background workers, AWS SES integration and dashboard. The idea is to give developers a straightforward way to handle application email without having to manage all the underlying infrastructure themselves. I'm building it with the intention of expanding beyond email into other communication channels.",
-    stack: ["TypeScript", "Next.js", "PostgreSQL", "AWS SES", "Turborepo"],
+      "One API call to send application email. Queues, background workers and AWS SES are already behind it.",
+    stack: ["TypeScript", "Next.js", "PostgreSQL", "AWS SES"],
     repo: "Calder",
     liveUrl: "https://calder.click",
-    role: "Solo developer: architecture, API, worker and dashboard.",
+    role: "Solo developer: API, worker and dashboard.",
     color: "leaf",
     status: "In development",
     note: "communication infrastructure",
-    footnote:
-      "Core email delivery and worker infrastructure are implemented and manually tested. Billing and SDK distribution are still being worked on, so the HTTP quickstart is currently the recommended way to integrate.",
+    shot: "/projects/ui/calder.webp",
+    footnote: "Email delivery works end to end. Billing and published SDKs are still in progress.",
   },
   {
     name: "Intake",
-    tagline: "Describe, review, create.",
+    tagline: "Describe a form, get a form.",
     description:
-      "Creating a form shouldn't mean spending the next twenty minutes clicking through settings and arranging questions. Intake lets you describe the form you want in plain language. It interprets your request, puts together a proposed structure and lets you review everything before creating the form in your Google Forms or Typeform account. I built it around a simple idea: people should spend more time thinking about what information they need and less time figuring out how to collect it.",
-    stack: ["TypeScript", "Next.js", "Neon", "Better Auth", "Groq"],
+      "Say what you need in plain language. It drafts the structure, you approve it, and it builds it in your Google Forms account.",
+    stack: ["TypeScript", "Next.js", "Neon", "Groq"],
     repo: "Intake",
     liveUrl: "https://intake.calder.click",
-    role: "Solo developer: full-stack development, AI pipeline and provider integrations.",
+    role: "Solo developer: full stack and AI pipeline.",
     color: "tang",
     status: "Live",
     note: "describe, review, create",
-    footnote:
-      "AI operations are metered through a server-side credit ledger. Provider credentials remain protected, and unsupported integrations are communicated honestly rather than pretending they're available. Microsoft Forms creation isn't supported because Microsoft doesn't provide the required creation API.",
+    shot: "/projects/ui/intake.webp",
   },
   {
     name: "TestFlow",
-    tagline: "Exam confidence for Nigerian university students.",
+    tagline: "Exam practice for Nigerian students.",
     description:
-      "TestFlow is a computer-based testing and practice platform for Nigerian university students. Students practise questions across their courses, sit timed tests, read explanations and track progress against a study plan. I'm a software engineer on it, working on the exam engine: question delivery, scoring, study-plan progress and the services that hold the practice experience together. It's the work I'm proudest of, because a mistake in the code is a student's wasted study session.",
-    stack: ["Next.js", "Node.js", "PostgreSQL", "Question Bank"],
+      "Timed practice across 1,500+ questions. I own the exam engine: delivery, scoring and study progress.",
+    stack: ["Next.js", "Node.js", "PostgreSQL"],
     repo: null,
     liveUrl: "https://testflow.com.ng",
     role: "Software engineer, backend.",
     color: "leaf",
     status: "Live",
     note: "in students' hands",
-    footnote:
-      "Over 1,300 students and a question bank of more than 1,500 questions across 50+ courses. The product is public, while its source code is private.",
+    footnote: "1,300+ students. Public product, private source.",
   },
   {
     name: "ORREI",
-    tagline: "A property deserves better than a forwarded PDF.",
+    tagline: "Property presentations, not forwarded PDFs.",
     description:
-      "ORREI is being developed under ORVN Labs for real estate wholesalers and disposition teams in the United States. The idea is to take property information that's often scattered across documents, messages and spreadsheets and turn it into a structured, shareable presentation for potential buyers. One of the things I care about most with this project is data accuracy. Property information needs to retain its source, and AI-generated suggestions shouldn't automatically become published facts. People should be able to review and approve information before it goes live.",
-    stack: ["TypeScript", "Next.js", "Neon", "PostgreSQL RLS", "Cloudflare R2"],
+      "Turns scattered property details into a shareable pitch deck for buyers. Every fact keeps its source, and nothing publishes without approval.",
+    stack: ["TypeScript", "Next.js", "PostgreSQL RLS", "Cloudflare R2"],
     repo: "Orvn-labs2",
     liveUrl: "https://orvnlabs.com",
-    role: "Platform engineering, data modelling and publishing workflow.",
+    role: "Platform engineering and publishing workflow.",
     color: "grape",
-    status: "In development · Private beta",
+    status: "Private beta",
     note: "ORVN Labs",
-    footnote:
-      "Currently in a private beta with approved users, with early activity concentrated in Florida. The product's public website uses illustrative screens and property information rather than live customer data.",
+    shot: "/projects/ui/orrei.webp",
+    footnote: "Private beta in Florida. The public site uses sample property data.",
+  },
+  {
+    name: "Lumo",
+    tagline: "Learn to code with an AI tutor that remembers.",
+    description:
+      "Browser lessons with a tutor that hints before it answers, and starts the next session where you got stuck. I work on the backend.",
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "AI"],
+    repo: null,
+    liveUrl: "https://uselumo.dev",
+    role: "Backend engineer.",
+    color: "lagoon",
+    status: "Live",
+    note: "learning, remembered",
+    footnote: "Lessons, streaks and the hint engine ship today. Paid tiers are in progress.",
+  },
+  {
+    name: "Kivo",
+    tagline: "Logos and app icons you can still edit.",
+    description:
+      "Draw a shape or describe one, adjust it a layer at a time, then export SVG, PNG or a full icon set. I work on the backend.",
+    stack: ["TypeScript", "Next.js", "SVG", "AI"],
+    repo: null,
+    liveUrl: "https://usekivo.cc",
+    role: "Backend engineer.",
+    color: "tang",
+    status: "Live",
+    note: "every shape editable",
+    footnote: "Editor and exports are live. Team sharing is in progress.",
   },
 ];
 
@@ -225,17 +257,27 @@ export type ArchiveProject = {
 
 export const archiveHeading = {
   label: "And the rest of the wall",
-  description: "Client work, experiments and ideas I've enjoyed bringing to life.",
+  description: "Client work, experiments and open source.",
   cta: "Every repository on GitHub",
   note: "Or tell me what to build next.",
 };
 
 export const moreProjects: ArchiveProject[] = [
   {
+    name: "Rasterly",
+    blurb:
+      "Turns HTML, React and Next.js components into PNG, JPEG or WebP using a real Chromium. MIT licensed.",
+    stack: ["TypeScript", "Chromium", "Open source"],
+    repo: "rasterly",
+    liveUrl: null,
+    color: "grape",
+    status: "Open source",
+  },
+  {
     name: "Cypher",
     blurb:
-      "A project that lets you control a Windows PC from your phone over your local network. It includes screen streaming, clipboard synchronisation, file transfers and session pairing without relying on cloud servers.",
-    stack: ["HTML", "Node.js", "Android"],
+      "Control a Windows PC from your phone over the local network. Screen, clipboard and files, no cloud.",
+    stack: ["Node.js", "Android"],
     repo: "Cypher",
     liveUrl: "https://cypher-one-omega.vercel.app",
     color: "tang",
@@ -244,7 +286,7 @@ export const moreProjects: ArchiveProject[] = [
   {
     name: "Blueprint",
     blurb:
-      "An exploration of what an AI-powered engineering workspace could look like. It combines codebase intelligence, architecture decision records and local-first indexing to help developers understand and work with their projects.",
+      "An AI engineering workspace that reads a codebase and keeps the architecture decisions next to it.",
     stack: ["TypeScript", "Tauri", "Rust"],
     repo: "Blueprint",
     liveUrl: null,
@@ -253,9 +295,8 @@ export const moreProjects: ArchiveProject[] = [
   },
   {
     name: "PhoneDock",
-    blurb:
-      "An ongoing project exploring better ways to connect phones and computers. The goal is to support things like screen sharing, file transfers, clipboard synchronisation and using a phone as a second display.",
-    stack: ["Kotlin", "Android", "Cross-platform development"],
+    blurb: "Screen sharing, files and clipboard between a phone and a computer.",
+    stack: ["Kotlin", "Android"],
     repo: "PhoneDock",
     liveUrl: null,
     color: "grape",
@@ -263,9 +304,8 @@ export const moreProjects: ArchiveProject[] = [
   },
   {
     name: "Attack on Titan",
-    blurb:
-      "An experimental, cinematic web experience inspired by the visual world of Attack on Titan. I used it to explore animation, transitions, image-led layouts and unconventional navigation.",
-    stack: ["TypeScript", "Framer Motion", "Art Direction"],
+    blurb: "A cinematic web experience built to push animation and scroll direction.",
+    stack: ["TypeScript", "Framer Motion"],
     repo: "AOT",
     liveUrl: "https://aot-verse.vercel.app",
     color: "tang",
@@ -273,8 +313,7 @@ export const moreProjects: ArchiveProject[] = [
   },
   {
     name: "LIFELINK",
-    blurb:
-      "An emergency health identity concept built around the idea of a digital twin. The goal is to make important health information accessible when someone cannot communicate for themselves.",
+    blurb: "A health identity card for when someone cannot speak for themselves.",
     stack: ["TypeScript", "Next.js"],
     repo: "lifelink-emergency-twin",
     liveUrl: "https://lifelink-rho.vercel.app",
@@ -283,8 +322,7 @@ export const moreProjects: ArchiveProject[] = [
   },
   {
     name: "Formak",
-    blurb:
-      "A small design and development experiment exploring claymorphism, soft shadows, rounded surfaces and playful interactions.",
+    blurb: "A study in claymorphism: soft shadows, rounded surfaces, playful depth.",
     stack: ["TypeScript", "CSS"],
     repo: "Formak",
     liveUrl: "https://forma-kappa-orcin.vercel.app",
@@ -293,8 +331,7 @@ export const moreProjects: ArchiveProject[] = [
   },
   {
     name: "Noma Form",
-    blurb:
-      "An exploration of how typography can influence the experience of filling out a form, using type as the main visual element rather than relying on decorative components.",
+    blurb: "A form where typography does the work and decoration stays out of the way.",
     stack: ["TypeScript", "Typography"],
     repo: "Noma-Form",
     liveUrl: "https://noma.pxxl.click",
@@ -303,8 +340,7 @@ export const moreProjects: ArchiveProject[] = [
   },
   {
     name: "This Portfolio",
-    blurb:
-      "The website you're currently exploring. I built it to bring together my projects, writing, GitHub activity and a little bit of personality.",
+    blurb: "Drawn in code. Every poster, sticker and doodle on this page is SVG.",
     stack: ["Next.js", "Tailwind CSS", "Framer Motion"],
     repo: "Portfolio",
     liveUrl: "https://oluwadaredaniel.me",
@@ -333,12 +369,11 @@ export const githubSection = {
  * ------------------------------------------------------------------------ */
 export const about = {
   label: "About",
-  heading: "A little more about me.",
+  heading: "Mostly backend. Also the drawing.",
   body: [
-    "I write software for a living and mostly on the server side. Databases, APIs, background workers, the parts that have to stay standing when a product gets busy.",
-    "I got here by building things. An idea, a weekend, a problem I did not yet know how to solve. That loop never really stopped, and it is still how I learn fastest: ship something small, find out what I got wrong, fix it properly.",
-    "I care about the reasoning behind a decision, not just whether the code runs. Why this schema, why this queue, why not the simpler option. That is the part of engineering I find worth writing down, so I do.",
-    "Alongside the client work I build my own products. That is where the harder lessons are, because nobody hands you the requirements and nobody tells you when to stop.",
+    "I write software, mostly on the server side: databases, APIs and background workers, the parts that have to stay standing when a product gets busy.",
+    "I do not design in a separate tool and hand it over. The posters and shapes on this page are written as SVG, so the design ships with the code and behaves like it.",
+    "I build my own products too, because nobody hands you the requirements and nobody tells you when to stop.",
   ],
   currentlyLabel: "Currently",
   facts: [
@@ -349,14 +384,10 @@ export const about = {
       sub: "Projects, decisions and things I got wrong.",
     },
     { label: "Open to freelance", sub: "Backend and full-stack work." },
-    {
-      label: "Usually working on something",
-      sub: "even when I should probably be sleeping.",
-    },
   ],
   signature: "a human, not a résumé",
   currently: {
-    building: "Calder, communication infrastructure for developers.",
+    building: "Calder, Intake, Lumo, Kivo and Rasterly.",
     learning: "System design and distributed systems.",
     reading: "Designing Data-Intensive Applications.",
     listening: "Whatever happens to be playing on Spotify.",

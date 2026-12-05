@@ -1,10 +1,9 @@
 import { ArrowUpRight01Icon, Github01Icon } from "@hugeicons/core-free-icons";
 import { site } from "../../lib/config";
 import { githubSection } from "../../lib/content";
-import { describeProvenance, type GithubSnapshot } from "../../lib/github";
+import { type GithubSnapshot } from "../../lib/github";
 import { Reveal } from "../motion/Reveal";
 import { Button } from "../ui/Button";
-import { ContributionGraph } from "../ui/ContributionGraph";
 import { Doodle } from "../ui/Doodle";
 import { Icon } from "../ui/Icon";
 import { Section, SectionHeader } from "../ui/Section";
@@ -25,14 +24,15 @@ function ForkMark() {
 }
 
 /**
- * GITHUB, proof of work. A dark panel with the contribution heatmap on a
- * paper card, the pinned repos as sticker cards, and one Follow CTA.
+ * GITHUB, proof of work. A dark panel with the pinned repos as sticker cards
+ * and one Follow CTA. There is deliberately no contribution heatmap: a wall of
+ * green squares says how often I commit, not what I build.
  * Data comes from the server snapshot (live API → committed snapshot →
  * fallback), so this section never breaks and never shows stale claims
  * without saying so (see the provenance note).
  */
 export function GithubSection({ snapshot }: { snapshot: GithubSnapshot }) {
-  const { stats, contributions, pins } = snapshot;
+  const { stats, pins } = snapshot;
 
   return (
     <Section id="github" className="pattern-dots-light bg-night text-bone">
@@ -48,37 +48,11 @@ export function GithubSection({ snapshot }: { snapshot: GithubSnapshot }) {
               <span className="chip">
                 <NumberTicker value={stats.publicRepos} /> public repositories
               </span>
-              {contributions ? (
-                <>
-                  <span className="chip">
-                    {contributions.total.toLocaleString()} contributions / year
-                  </span>
-                  <span className="chip">{contributions.activeDays} active days</span>
-                </>
-              ) : null}
             </div>
           </Reveal>
         </div>
 
-        {contributions ? (
-          <Reveal className="mt-14">
-            <div className="sticker p-5 text-ink sm:p-7">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className="font-mono text-xs font-bold uppercase tracking-[0.14em]">
-                  <NumberTicker value={contributions.total} /> contributions in the last year
-                </p>
-                <p className="font-mono text-[0.65rem] font-bold uppercase tracking-[0.14em] muted-on-dark-soft">
-                  {describeProvenance(snapshot)}
-                </p>
-              </div>
-              <div className="mt-5">
-                <ContributionGraph contributions={contributions} />
-              </div>
-            </div>
-          </Reveal>
-        ) : null}
-
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {pins.map((r) => (
             <Reveal key={r.slug}>
               <a
